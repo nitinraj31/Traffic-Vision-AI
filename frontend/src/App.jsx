@@ -1,150 +1,122 @@
-
-import { useState } from "react";
-import { checkBackend, predictTraffic } from "./services/api";
-import "./App.css";
+import { useState } from 'react'
+import heroImg from './assets/hero.png'
+import reactLogo from './assets/react.svg'
+import viteLogo from './assets/vite.svg'
+import './App.css'
 
 function App() {
-  const [form, setForm] = useState({
-    vehicle_count: 120,
-    average_speed: 25,
-    hour: 18,
-    road_occupancy: 75,
-  });
-
-  const [result, setResult] = useState(null);
-  const [loading, setLoading] = useState(false);
-  const [connection, setConnection] = useState("Not checked");
-  const [error, setError] = useState("");
-
-  const handleChange = (e) => {
-    setForm({
-      ...form,
-      [e.target.name]: Number(e.target.value),
-    });
-  };
-
-  const testConnection = async () => {
-    try {
-      const response = await checkBackend();
-      setConnection(response.data.message);
-      setError("");
-    } catch {
-      setConnection("Backend connection failed");
-    }
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setLoading(true);
-    setError("");
-    setResult(null);
-
-    try {
-      const response = await predictTraffic(form);
-      setResult(response.data);
-    } catch (err) {
-      setError(
-        err.response?.data?.detail ||
-        "Could not connect to the backend. Check whether FastAPI is running."
-      );
-    } finally {
-      setLoading(false);
-    }
-  };
+  const [count, setCount] = useState(0)
 
   return (
-    <main className="container">
-      <header>
-        <h1>TrafficVision</h1>
-        <p>Intelligent Urban Traffic Analytics and Prediction System</p>
-      </header>
-
-      <section className="panel">
-        <h2>Backend Connection</h2>
-        <p>{connection}</p>
-        <button type="button" onClick={testConnection}>
-          Test API Connection
+    <>
+      <section id="center">
+        <div className="hero">
+          <img src={heroImg} className="base" width="170" height="179" alt="" />
+          <img src={reactLogo} className="framework" alt="React logo" />
+          <img src={viteLogo} className="vite" alt="Vite logo" />
+        </div>
+        <div>
+          <h1>Get started</h1>
+          <p>
+            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
+          </p>
+        </div>
+        <button
+          type="button"
+          className="counter"
+          onClick={() => setCount((count) => count + 1)}
+        >
+          Count is {count}
         </button>
       </section>
 
-      <section className="panel">
-        <h2>Traffic Analysis</h2>
+      <div className="ticks"></div>
 
-        <form onSubmit={handleSubmit}>
-          <label>
-            Vehicle Count
-            <input
-              type="number"
-              name="vehicle_count"
-              min="0"
-              value={form.vehicle_count}
-              onChange={handleChange}
-              required
-            />
-          </label>
-
-          <label>
-            Average Speed (km/h)
-            <input
-              type="number"
-              name="average_speed"
-              min="0"
-              step="0.1"
-              value={form.average_speed}
-              onChange={handleChange}
-              required
-            />
-          </label>
-
-          <label>
-            Hour (0–23)
-            <input
-              type="number"
-              name="hour"
-              min="0"
-              max="23"
-              value={form.hour}
-              onChange={handleChange}
-              required
-            />
-          </label>
-
-          <label>
-            Road Occupancy (%)
-            <input
-              type="number"
-              name="road_occupancy"
-              min="0"
-              max="100"
-              step="0.1"
-              value={form.road_occupancy}
-              onChange={handleChange}
-              required
-            />
-          </label>
-
-          <button type="submit" disabled={loading}>
-            {loading ? "Sending..." : "Analyze Traffic"}
-          </button>
-        </form>
+      <section id="next-steps">
+        <div id="docs">
+          <svg className="icon" role="presentation" aria-hidden="true">
+            <use href="/icons.svg#documentation-icon"></use>
+          </svg>
+          <h2>Documentation</h2>
+          <p>Your questions, answered</p>
+          <ul>
+            <li>
+              <a href="https://vite.dev/" target="_blank">
+                <img className="logo" src={viteLogo} alt="" />
+                Explore Vite
+              </a>
+            </li>
+            <li>
+              <a href="https://react.dev/" target="_blank">
+                <img className="button-icon" src={reactLogo} alt="" />
+                Learn more
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div id="social">
+          <svg className="icon" role="presentation" aria-hidden="true">
+            <use href="/icons.svg#social-icon"></use>
+          </svg>
+          <h2>Connect with us</h2>
+          <p>Join the Vite community</p>
+          <ul>
+            <li>
+              <a href="https://github.com/vitejs/vite" target="_blank">
+                <svg
+                  className="button-icon"
+                  role="presentation"
+                  aria-hidden="true"
+                >
+                  <use href="/icons.svg#github-icon"></use>
+                </svg>
+                GitHub
+              </a>
+            </li>
+            <li>
+              <a href="https://chat.vite.dev/" target="_blank">
+                <svg
+                  className="button-icon"
+                  role="presentation"
+                  aria-hidden="true"
+                >
+                  <use href="/icons.svg#discord-icon"></use>
+                </svg>
+                Discord
+              </a>
+            </li>
+            <li>
+              <a href="https://x.com/vite_js" target="_blank">
+                <svg
+                  className="button-icon"
+                  role="presentation"
+                  aria-hidden="true"
+                >
+                  <use href="/icons.svg#x-icon"></use>
+                </svg>
+                X.com
+              </a>
+            </li>
+            <li>
+              <a href="https://bsky.app/profile/vite.dev" target="_blank">
+                <svg
+                  className="button-icon"
+                  role="presentation"
+                  aria-hidden="true"
+                >
+                  <use href="/icons.svg#bluesky-icon"></use>
+                </svg>
+                Bluesky
+              </a>
+            </li>
+          </ul>
+        </div>
       </section>
 
-      {error && <p className="error">{error}</p>}
-
-      {result && (
-        <section className="panel">
-          <h2>API Response</h2>
-          <p><strong>Status:</strong> {result.status}</p>
-          <p>{result.message}</p>
-          <p>
-            <strong>Prediction:</strong>{" "}
-            {result.prediction ?? "Not available yet"}
-          </p>
-          <pre>{JSON.stringify(result.input_data, null, 2)}</pre>
-        </section>
-      )}
-    </main>
-  );
+      <div className="ticks"></div>
+      <section id="spacer"></section>
+    </>
+  )
 }
 
-export default App;
+export default App
