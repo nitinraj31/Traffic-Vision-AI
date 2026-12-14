@@ -1,4 +1,3 @@
-
 from app.schemas.traffic_schema import TrafficInput
 
 
@@ -10,5 +9,5 @@ def predict_traffic(data: TrafficInput):
             "Connect the trained Random Forest model "
             "to generate actual predictions."
         ),
-        "prediction": None
+        "prediction": None,
     }

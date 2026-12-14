@@ -1,4 +1,3 @@
-
 from pydantic import BaseModel, Field  # type: ignore[import-not-found]
 
 
